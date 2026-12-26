@@ -2,6 +2,8 @@
 
 **English** | [Українська](README.uk.md)
 
+> **Experimental Project:** This is an experimental project created mostly with AI assistance to test its capabilities in embedded firmware reverse engineering and UI modding. Use at your own risk and always back up your original flash dump first.
+
 Python-based theme redesign, `cramfs` repacker, and surgical `ecos.bin` patcher for **NationalChip GX6605S** DVB-T2/C set-top boxes running **eCos 3.0 + GoXceed UI**.
 
 > **Important:** No factory SPI flash dumps, compiled firmware binaries, or personal user data (`DATA` partition / Wi-Fi credentials / channel lists) are included in this repository. All scripts operate on **your own** flash dump placed locally (ignored by `.gitignore`).
@@ -42,7 +44,7 @@ Tested and reverse-engineered on a **`DVB-T2-125 V2.1`** board:
 
 ## What the Mod Does
 
-### 1. Clean Final (`mod_redesign_clean_final.bin` — UI + Logo only, untouched `KERNEL`)
+### 1. Clean (`mod_redesign_clean_final.bin` — UI + Logo only, untouched `KERNEL`)
 - **Dark Graphite + Mint UI redesign** across all active XML widgets, 9-slice frames, icons, scrollbars, and media player controls.
 - **Bundled open-source fonts** (`OpenSans-Medium.ttf` / `OpenSans-Bold.ttf`) calibrated so glyph metrics (`36 / 23 / 24 px`) never exceed stock Arial boxes.
 - **Fixed compact 126px channel zap bar** (`wnd_channel_info.xml`): proper text box heights + native 16px `water` progress bars with centered 8px slim pill graphics.
@@ -53,7 +55,7 @@ Tested and reverse-engineered on a **`DVB-T2-125 V2.1`** board:
 - **Clean UA/EN/RU translations** with deduplicated IDs and fallback aliases for `Bulgarian`/`German`.
 - **Preserves `DATA` partition** (`0x380000..0x400000`) so your tuned DVB-T2 channels remain intact.
 
-### 2. Full Mod (`mod_redesign_no_junk_menu.bin` — Clean Final + patched `ecos.bin`)
+### 2. Full Mod (`mod_redesign_no_junk_menu.bin` — Clean + patched `ecos.bin`)
 - Internet submenu trimmed to **IPTV only** (`count = 1`).
 - OSD Language cycling aligned to **Ukrainian / English / Russian** (`count = 3`) with safe `>=` Right/Left wrap/clamp fixes for stale `DATA` indices.
 - USB `(890, 46)` and Wi-Fi `(936, 50)` status prompt badges moved to the top-right row next to Mute `(804, 40)` with zero overlap against `PAUSE / REC / TMS`.
